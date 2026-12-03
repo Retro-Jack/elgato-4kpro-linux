@@ -70,7 +70,7 @@ Video and audio come off the card as **separate devices**:
 ## Desktop monitor — `elgato-view.sh`
 
 A standalone low-latency "view + hear" window, independent of OBS (the sc0710
-driver is **multi-client**, so both run at once):
+driver is **multi-client**, so both can run at once):
 
 ```bash
 ./elgato-view.sh                 # fullscreen, /dev/video0, audio to default output
