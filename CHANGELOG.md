@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0 — 04/12/2026
+
+- Added `elgato-4kpro-monitor.desktop` — a launcher so it runs from a desktop/menu icon.
+- `elgato-view.sh` now **pauses on error** (non-zero exit) so the message is
+  readable when launched from an icon; a clean quit still closes immediately.
+
 ## v1.1.0 — 04/12/2026
 
 - `elgato-view.sh` now opens **fullscreen** by default; `FS_SCREEN=N` pins it to

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Elgato 4K Pro Monitor
+GenericName=Capture Monitor
+Comment=View and hear the Elgato 4K Pro capture (fullscreen, low-latency)
+Exec=/mnt/misc/Projects/elgato-4kpro-linux/elgato-view.sh
+Terminal=true
+Icon=camera-video
+Categories=AudioVideo;Video;Recorder;
+Keywords=elgato;capture;hdmi;obs;sc0710;

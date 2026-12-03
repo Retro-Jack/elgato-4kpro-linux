@@ -86,6 +86,19 @@ FS_SCREEN=1 ./elgato-view.sh     # pin fullscreen to monitor 1 (multi-monitor)
 If mpv complains about the capture format, add the exact mode to the
 `--demuxer-lavf-o` line, e.g. `video_size=1920x1080,framerate=60`.
 
+### Run it from an icon
+
+`elgato-4kpro-monitor.desktop` is a terminal launcher. Install it:
+
+```bash
+cp elgato-4kpro-monitor.desktop ~/.local/share/applications/            # app menu
+cp elgato-4kpro-monitor.desktop ~/Desktop/ && chmod +x ~/Desktop/elgato-4kpro-monitor.desktop
+```
+
+A clean quit (`q`/Esc) closes the terminal immediately; on **error** the script
+**pauses** ("Press Enter to close…") so you can read the message — handy when
+launched from an icon. (KDE may ask to trust the desktop file on first run.)
+
 ## Gotchas
 
 - **Don't change capture resolution while a capture app is attached** — the
