@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.0 — 04/12/2026
+
+- `elgato-view.sh` now opens **fullscreen** by default; `FS_SCREEN=N` pins it to
+  a specific monitor on multi-screen setups. (`f` toggles, `q`/Esc quits.)
+
 ## v1.0.0 — 04/12/2026
 
 Initial release.

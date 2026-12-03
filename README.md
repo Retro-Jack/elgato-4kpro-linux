@@ -73,12 +73,15 @@ A standalone low-latency "view + hear" window, independent of OBS (the sc0710
 driver is **multi-client**, so both run at once):
 
 ```bash
-./elgato-view.sh            # /dev/video0, audio to your default output
+./elgato-view.sh                 # fullscreen, /dev/video0, audio to default output
+FS_SCREEN=1 ./elgato-view.sh     # pin fullscreen to monitor 1 (multi-monitor)
 ```
 
-- **Video:** `mpv` with the low-latency profile, no buffering.
+- **Video:** `mpv`, low-latency profile, no buffering, **fullscreen** by default.
+  `FS_SCREEN=N` pins it to a specific monitor. In the window: `f` toggles
+  fullscreen/windowed, `q`/Esc quits.
 - **Audio:** a temporary PipeWire loopback from the card to your default output,
-  torn down automatically when you close the window.
+  torn down automatically when you close the window (via the script's `trap`).
 
 If mpv complains about the capture format, add the exact mode to the
 `--demuxer-lavf-o` line, e.g. `video_size=1920x1080,framerate=60`.

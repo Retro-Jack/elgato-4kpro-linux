@@ -4,8 +4,10 @@
 #   Audio: a temporary PipeWire loopback from the card -> your default output,
 #          torn down automatically when you close the window.
 #
-#   ./elgato-view.sh            # /dev/video0, default output
+#   ./elgato-view.sh                 # fullscreen, /dev/video0, audio to default output
 #   ./elgato-view.sh /dev/video1
+#   FS_SCREEN=1 ./elgato-view.sh     # pin fullscreen to monitor 1 (multi-monitor)
+# In the window: f = toggle fullscreen/windowed, q/Esc = quit (tears down the audio loop).
 set -eo pipefail
 VIDEO="${1:-/dev/video0}"
 
@@ -24,6 +26,7 @@ trap cleanup EXIT INT TERM
 
 # low-latency video window (audio handled by the loopback above)
 mpv --title="Elgato 4K Pro — capture monitor" \
+    --fullscreen ${FS_SCREEN:+--fs-screen="$FS_SCREEN"} \
     --profile=low-latency --no-cache --untimed --no-audio \
     --demuxer-lavf-o=input_format=yuyv422 \
     av://v4l2:"$VIDEO"
